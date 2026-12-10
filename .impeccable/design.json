@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Prompt Pictures",
+  "extensions": {
+    "colorMeta": {
+      "amber": { "role": "primary", "displayName": "Marquee Amber", "canonical": "#f5a83c", "tonalRamp": ["#3b2a11", "#694716", "#a76b15", "#f3930c", "#eaab52", "#e9c491", "#eedcc4", "#f8f3ec"] },
+      "amber-deep": { "role": "primary", "displayName": "Amber Deep", "canonical": "#b26f10", "tonalRamp": ["#3b2a11", "#694716", "#a76b15", "#b26f10", "#d18a1e", "#e9c491", "#eedcc4", "#f8f3ec"] },
+      "violet": { "role": "secondary", "displayName": "Dusk Violet", "canonical": "#8f74e8", "tonalRamp": ["#1d1537", "#2e1f61", "#3f2498", "#4f24db", "#7e62da", "#aa9ae0", "#d0c8ea", "#f0eef7"] },
+      "violet-deep": { "role": "secondary", "displayName": "Violet Deep", "canonical": "#5d3fb8", "tonalRamp": ["#1d1537", "#2e1f61", "#3f2498", "#5d3fb8", "#7e62da", "#aa9ae0", "#d0c8ea", "#f0eef7"] },
+      "taillight": { "role": "tertiary", "displayName": "Taillight Red", "canonical": "#e0492f", "tonalRamp": ["#381a15", "#62281e", "#9a3422", "#de3d21", "#dc7260", "#e1a399", "#eaccc7", "#f7efed"] },
+      "ink": { "role": "neutral", "displayName": "Plum Ink", "canonical": "#241b3a", "tonalRamp": ["#231e2f", "#392f51", "#52417c", "#6c51ae", "#917fbd", "#b5abce", "#d5d0e1", "#f1f0f5"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#5a4a75", "tonalRamp": ["#231e2f", "#392f51", "#52417c", "#5a4a75", "#917fbd", "#b5abce", "#d5d0e1", "#f1f0f5"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#6d5d8a", "tonalRamp": ["#231e2f", "#392f51", "#52417c", "#6d5d8a", "#917fbd", "#b5abce", "#d5d0e1", "#f1f0f5"] },
+      "cream": { "role": "neutral", "displayName": "Screen-Light Cream", "canonical": "#fdf3dc", "tonalRamp": ["#3b3222", "#6b5c3d", "#9c8c66", "#c4b48f", "#d9cca8", "#e8ddbd", "#f2e8cd", "#fdf3dc"] },
+      "panel-2": { "role": "neutral", "displayName": "Panel Sand", "canonical": "#f7e7c4", "tonalRamp": ["#3b3222", "#6b5c3d", "#9c8c66", "#c4b48f", "#d9cca8", "#e8ddbd", "#f7e7c4", "#fdf7e8"] },
+      "night": { "role": "neutral", "displayName": "Night Indigo", "canonical": "#14102a", "tonalRamp": ["#14102a", "#1f1c31", "#312b54", "#453a83", "#5846b9", "#8478c4", "#aea7d3", "#d1cee3"] },
+      "night-panel": { "role": "neutral", "displayName": "Night Panel", "canonical": "#2a2150", "tonalRamp": ["#14102a", "#1f1c31", "#2a2150", "#3a2d6e", "#5846b9", "#8478c4", "#aea7d3", "#d1cee3"] },
+      "night-panel-2": { "role": "neutral", "displayName": "Night Panel 2", "canonical": "#352a63", "tonalRamp": ["#14102a", "#1f1c31", "#2a2150", "#352a63", "#5846b9", "#8478c4", "#aea7d3", "#d1cee3"] },
+      "ground-top": { "role": "neutral", "displayName": "Dusk Sky Top", "canonical": "#b893dd", "tonalRamp": ["#2a1f3d", "#4a3563", "#6d4f8c", "#8f6cb0", "#b893dd", "#cfaee8", "#e4d0f2", "#f6ecfa"] },
+      "ground-mid": { "role": "neutral", "displayName": "Horizon Amber", "canonical": "#f0a35c", "tonalRamp": ["#3b2a11", "#694716", "#a76b15", "#d88a2e", "#f0a35c", "#f4bd85", "#f7d4ad", "#fbe9d2"] },
+      "ground-low": { "role": "neutral", "displayName": "Lot Sand", "canonical": "#f6d9a0", "tonalRamp": ["#3b3218", "#6b5c2e", "#9c8a4e", "#c8b478", "#e0cd9c", "#f6d9a0", "#f9e6bf", "#fdf3dc"] },
+      "t1-night": { "role": "primary", "displayName": "Team Amber (Night)", "canonical": "#ffc465", "tonalRamp": ["#3b2a11", "#694716", "#a76b15", "#f5a83c", "#ffc465", "#f6d59a", "#f8e5c4", "#fdf3e4"] },
+      "t2-night": { "role": "secondary", "displayName": "Team Violet (Night)", "canonical": "#b9a5ff", "tonalRamp": ["#1d1537", "#2e1f61", "#3f2498", "#8f74e8", "#b9a5ff", "#cdbfee", "#e2daf6", "#f3effc"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Marquee Display", "purpose": "The brand title on the marquee sign only." },
+      "headline": { "displayName": "Headline", "purpose": "Screen and panel headings, signage voice." },
+      "title": { "displayName": "Title", "purpose": "Zone names, action-card headings, reveal titles." },
+      "body": { "displayName": "Body", "purpose": "All sentences, helper copy, roster names." },
+      "label": { "displayName": "Micro Label", "purpose": "Uppercase tracked micro-labels; buttons use Bungee instead." }
+    },
+    "shadows": [
+      { "name": "panel-day", "value": "0 18px 40px -18px rgba(36, 27, 58, 0.45)", "purpose": "Ambient lift for day panels." },
+      { "name": "panel-night", "value": "0 18px 44px -16px rgba(0, 0, 0, 0.6)", "purpose": "Ambient lift for night panels." },
+      { "name": "screen-glow", "value": "0 0 60px 6px rgba(253, 243, 220, 0.13)", "purpose": "The film screen's light in a dark stage; paired with the bottom light-spill gradient." },
+      { "name": "button-ledge", "value": "0 6px 0 -2px rgba(36, 27, 58, 0.35)", "purpose": "Chunky press-depth cue under signage buttons; intentional, button-only." }
+    ],
+    "motion": [
+      { "name": "ease-lot", "value": "cubic-bezier(0.22, 0.9, 0.28, 1)", "purpose": "Shared ease-out for entrances (lib/motion.ts EASE)." },
+      { "name": "spring", "value": "spring(420, 30)", "purpose": "Button hover/press." },
+      { "name": "spring-soft", "value": "spring(180, 20)", "purpose": "Panel and reveal entrances." },
+      { "name": "spring-roll-in", "value": "spring(150, 16)", "purpose": "Cars rolling into parking spaces; small overshoot." },
+      { "name": "chase-bulbs", "value": "opacity 1.6s linear infinite, staggered 0.4s", "purpose": "Marquee bulbs." },
+      { "name": "reel-spin", "value": "rotate 2.2s linear infinite (loader) / 1.6s steps(12) (leader)", "purpose": "Film reels." },
+      { "name": "beam-flicker", "value": "opacity 3.2s ease-in-out", "purpose": "Projector cone on the generating stage." },
+      { "name": "timer-warn", "value": "background steps(2) 1s / shake 0.9s", "purpose": "Timer under 10 seconds." },
+      { "name": "reduced-motion", "value": "all animation/transition durations 0.01ms", "purpose": "prefers-reduced-motion collapses every effect." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "720px" },
+      { "name": "single-column-steps", "value": "400px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Amber signage CTA with plum border and press ledge.",
+      "html": "<button class=\"ds-btn-primary\">START A ROOM</button>",
+      "css": ".ds-btn-primary { font-family: Bungee, 'Trebuchet MS', sans-serif; font-size: 0.95rem; letter-spacing: 0.05em; color: #241b3a; background: #f5a83c; border: 2px solid #241b3a; border-radius: 14px; padding: 12px 20px; cursor: pointer; box-shadow: 0 6px 0 -2px rgba(36,27,58,0.35), 0 18px 40px -18px rgba(36,27,58,0.45); transition: background 0.18s ease, transform 0.18s ease; } .ds-btn-primary:hover { background: #ffb955; transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 3px solid #f5a83c; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Violet Button",
+      "kind": "button",
+      "refersTo": "button-violet",
+      "description": "Team Reel violet CTA, used for the join action.",
+      "html": "<button class=\"ds-btn-violet\">JOIN</button>",
+      "css": ".ds-btn-violet { font-family: Bungee, 'Trebuchet MS', sans-serif; font-size: 0.95rem; letter-spacing: 0.05em; color: #ffffff; background: #8f74e8; border: 2px solid #241b3a; border-radius: 14px; padding: 12px 20px; cursor: pointer; box-shadow: 0 6px 0 -2px rgba(36,27,58,0.35); transition: background 0.18s ease, transform 0.18s ease; } .ds-btn-violet:hover { background: #a08cf5; transform: translateY(-2px); } .ds-btn-violet:focus-visible { outline: 3px solid #8f74e8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet outlined action in Karla — back, copy, host controls.",
+      "html": "<button class=\"ds-btn-ghost\">Copy code</button>",
+      "css": ".ds-btn-ghost { font-family: Karla, 'Segoe UI', sans-serif; font-weight: 700; font-size: 0.78rem; color: #241b3a; background: transparent; border: 2px solid rgba(36,27,58,0.55); border-radius: 10px; padding: 8px 14px; cursor: pointer; transition: background 0.15s ease; } .ds-btn-ghost:hover { background: rgba(245,168,60,0.18); } .ds-btn-ghost:focus-visible { outline: 3px solid #f5a83c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Panel-sand field with plum border and amber focus ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"e.g. Meera\" />",
+      "css": ".ds-input { font-family: Karla, 'Segoe UI', sans-serif; font-size: 1rem; font-weight: 500; color: #241b3a; background: #f7e7c4; border: 2px solid rgba(36,27,58,0.55); border-radius: 12px; padding: 12px 14px; caret-color: #b26f10; } .ds-input:focus { outline: none; border-color: #b26f10; box-shadow: 0 0 0 3px rgba(245,168,60,0.18); } .ds-input::placeholder { color: #6d5d8a; opacity: 1; }"
+    },
+    {
+      "name": "Lot Pass",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "The room code as a punched ticket in Bungee letters.",
+      "html": "<div class=\"ds-code-ticket\"><span>K</span><span>7</span><span>X</span><span>Q</span><span>2</span></div>",
+      "css": ".ds-code-ticket { display: inline-flex; align-items: center; gap: 6px; background: #fdf3dc; border: 2px solid #241b3a; border-radius: 12px; padding: 8px 14px 8px 26px; position: relative; box-shadow: 0 18px 40px -18px rgba(36,27,58,0.45); } .ds-code-ticket::before { content: ''; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; transform: translateY(-50%); border-radius: 50%; background: #f0a35c; box-shadow: inset 0 1px 2px rgba(36,27,58,0.5); } .ds-code-ticket span { font-family: Bungee, 'Trebuchet MS', sans-serif; font-size: 1.5rem; line-height: 1; color: #241b3a; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Lit cream panel with plum border and ambient shadow.",
+      "html": "<div class=\"ds-panel\"><h2>Panel</h2><p>Screen-light cream, 18px radius.</p></div>",
+      "css": ".ds-panel { background: #fdf3dc; color: #241b3a; border: 2px solid rgba(36,27,58,0.55); border-radius: 18px; padding: 22px; box-shadow: 0 18px 40px -18px rgba(36,27,58,0.45); font-family: Karla, 'Segoe UI', sans-serif; } .ds-panel h2 { font-family: Bungee, 'Trebuchet MS', sans-serif; font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }"
+    },
+    {
+      "name": "Night Panel",
+      "kind": "card",
+      "refersTo": "night-panel",
+      "description": "Night-stage panel on indigo with cream text.",
+      "html": "<div class=\"ds-night-panel\"><h2>Night panel</h2><p>One lit thing per stage.</p></div>",
+      "css": ".ds-night-panel { background: #2a2150; color: #fdf3dc; border: 2px solid rgba(253,243,220,0.42); border-radius: 18px; padding: 22px; box-shadow: 0 18px 44px -16px rgba(0,0,0,0.6); font-family: Karla, 'Segoe UI', sans-serif; } .ds-night-panel h2 { font-family: Bungee, 'Trebuchet MS', sans-serif; font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }"
+    },
+    {
+      "name": "Car Slot",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "A parked player: drawn car icon, name plate, remove cross.",
+      "html": "<div class=\"ds-car-slot\"><svg class=\"ds-car\" viewBox=\"0 0 48 28\" width=\"40\" height=\"24\" fill=\"none\" stroke=\"#b26f10\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21v-4.4c0-1.4 1-2.7 2.4-3L11 13l4.2-5.4c.6-.8 1.5-1.2 2.5-1.2h9.4c1 0 2 .5 2.6 1.3L33.5 13l5.9 1.3c1.4.3 2.6 1.5 2.6 3V21\"/><path d=\"M11 13h22\"/><path d=\"M5 21h3M19 21h10M36 21h6\"/><circle cx=\"14\" cy=\"21.5\" r=\"3\"/><circle cx=\"32\" cy=\"21.5\" r=\"3\"/><path d=\"M42 18.5h2.5\" stroke-width=\"3\"/></svg><span class=\"ds-plate\">Aarav</span><button class=\"ds-kick\" aria-label=\"Remove Aarav\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></div>",
+      "css": ".ds-car-slot { display: flex; align-items: center; gap: 10px; background: #fdf3dc; border: 2px solid rgba(36,27,58,0.18); border-radius: 12px; padding: 8px 12px; font-family: Karla, 'Segoe UI', sans-serif; } .ds-plate { font-weight: 700; font-size: 0.9rem; color: #241b3a; flex: 1; } .ds-kick { border: none; background: none; color: #6d5d8a; cursor: pointer; padding: 2px 6px; border-radius: 6px; display: grid; place-items: center; } .ds-kick:hover { color: #e0492f; background: rgba(224,73,47,0.12); }"
+    },
+    {
+      "name": "Game Bar",
+      "kind": "nav",
+      "refersTo": "panel",
+      "description": "Night console: round chip, scoreboard, tabular timer.",
+      "html": "<div class=\"ds-game-bar\"><span class=\"ds-round\">Round <b>2</b> / 3</span><div class=\"ds-scores\"><span class=\"ds-score t1\"><span class=\"ds-dot\"></span>POPCORN<b>1</b></span><span class=\"ds-vs\">·</span><span class=\"ds-score t2\"><span class=\"ds-dot\"></span>REEL<b>1</b></span></div><span class=\"ds-timer\">0:41</span></div>",
+      "css": ".ds-game-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #14102a; border: 2px solid #0d0a1e; border-radius: 18px; padding: 10px 16px; color: #fdf3dc; font-family: Karla, 'Segoe UI', sans-serif; } .ds-round { font-family: Bungee, 'Trebuchet MS', sans-serif; font-size: 0.75rem; color: #f5a83c; border: 1.5px solid rgba(245,168,60,0.5); border-radius: 999px; padding: 5px 12px; } .ds-round b { color: #fdf3dc; } .ds-scores { display: flex; align-items: center; gap: 12px; flex: 1; justify-content: center; } .ds-score { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(253,243,220,0.66); } .ds-score b { font-family: Bungee, 'Trebuchet MS', sans-serif; font-size: 1.25rem; } .ds-score.t1 b { color: #ffc465; } .ds-score.t2 b { color: #b9a5ff; } .ds-dot { width: 10px; height: 10px; border-radius: 50%; } .ds-score.t1 .ds-dot { background: #ffc465; } .ds-score.t2 .ds-dot { background: #b9a5ff; } .ds-vs { color: rgba(253,243,220,0.45); } .ds-timer { font-family: Bungee, 'Trebuchet MS', sans-serif; font-size: 1.05rem; background: rgba(253,243,220,0.08); border: 1.5px solid rgba(253,243,220,0.2); border-radius: 10px; padding: 4px 12px; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One night at the drive-in",
+    "overview": "The whole product is a single evening at a drive-in theater. Walk-up screens (home, forms, lobby) sit in the golden-hour lot: a dusk sky falling from violet through amber to warm sand, a sun sinking behind the marquee, and cream panels lit like ticket booths. The moment a round begins, night falls — the ground drops to deep indigo, stars come out, and the generated image plays on a glowing screen that spills light onto the dark. One visual arc, day into night, carries the entire game. The world is carried by drawn artifacts, never stickers: a tilted marquee sign ringed with chase bulbs, letter-board tags, a punched lot-pass ticket for the room code, dashed parking spaces that fill with drawn cars as players join, and a countdown leader while the projector runs. Icons are drawn SVG at a consistent 2px stroke — the UI ships zero emojis (an explicit user requirement).",
+    "keyCharacteristics": [
+      "Day-to-night arc keyed to game phase (night class on the app root whenever a room is live and not in lobby)",
+      "Bungee signage type over Karla body",
+      "Screen-light cream panels on dusk/indigo grounds",
+      "Cars, marquee bulbs, and the lot pass as the recurring motifs",
+      "One lit thing per night stage: the screen, or the task panel, never a field of glowing cards"
+    ],
+    "rules": [
+      { "name": "The One Lit Thing Rule", "body": "In night stages exactly one element is bright: the film screen while a picture plays, otherwise the single task panel. Everything else recedes into indigo.", "section": "colors" },
+      { "name": "The No-Emoji Rule", "body": "Every icon is a drawn SVG from components/Icons.tsx at the shared 2px stroke. Emojis are banned outright by the user.", "section": "colors" },
+      { "name": "The Signage Rule", "body": "Bungee is for things a sign or ticket would say — titles, buttons, codes, scores, timers. Sentences stay in Karla.", "section": "typography" }
+    ],
+    "dos": [
+      "Do key the theme to game phase: .night on the app root whenever a room exists and phase ≠ lobby; text color is computed inside that scope (color: var(--ink) on .root).",
+      "Do use the semantic team tokens (--t1/--t1-deep, --t2/--t2-deep) which re-map brighter at night.",
+      "Do draw every icon from components/Icons.tsx and keep new icons on the 2px stroke.",
+      "Do theme the browser surfaces: amber selection, amber caret, 3px amber focus-visible rings, thin scrollbars.",
+      "Do honor prefers-reduced-motion — all keyframes and transitions collapse under it."
+    ],
+    "donts": [
+      "Don't use emojis or unicode glyphs anywhere in the UI — drawn SVG only.",
+      "Don't add a second bright element to a night stage; if something new glows, something else must stop.",
+      "Don't put sentences in Bungee or buttons in Karla.",
+      "Don't introduce new team colors; amber and violet are the two teams, period.",
+      "Don't fake the screen glow with a static border — the glow and spill pair is the device."
+    ]
+  }
+}

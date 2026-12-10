@@ -1,0 +1,10 @@
+name = "prompt-pictures-images"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "IMAGES"
+id = "de5cf0b0d2684fb3beb94ba345a3c57a"

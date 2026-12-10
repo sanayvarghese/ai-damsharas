@@ -1,0 +1,67 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned The Drive-In at Dusk. Keep it, take the category standard, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "The Drive-In at Dusk",
+      "kicker": "THE ROLL",
+      "lineage": "American drive-in theaters, 1950s-70s: the lot at golden hour, the towering screen at night",
+      "thesis": "The whole game is one night at the drive-in: your room is the lot, every player's phone parks there, and each round is tonight's feature on the big screen.",
+      "palette": [
+        "#241d3f",
+        "#4a3a75",
+        "#f5a83c",
+        "#fdf3dc",
+        "#e0492f"
+      ],
+      "materials": [
+        "dusk-sky gradient from deep indigo to horizon amber",
+        "marquee letter boards with chase bulbs",
+        "parked-car tail lights and speaker posts",
+        "projector countdown leader",
+        "screen-light glow in a dark field"
+      ],
+      "viewport": "A golden-hour lot: the tilted marquee sign PROMPT PICTURES over TONIGHT'S FEATURE, a tagline board beneath, then two large panels - OPEN THE LOT (start) and PARK HERE (join, with the code as your lot pass) - cars rolling into marked spaces as teams join.",
+      "risk": "Theme-park nostalgia if the dusk is painted timidly; the join moment must feel like arriving at the lot, not like filling a form.",
+      "raised": [
+        {
+          "from": "The Broadcast Studio",
+          "raise": "The join flow gets the studio's on-air discipline: the lot visibly ramps from GATES OPEN to DOUBLE FEATURE when both teams are parked - lights sweep, the marquee letters flip, and the feature starts on the beat."
+        },
+        {
+          "from": "The Projection Booth",
+          "raise": "The image-reveal and guess stages drop to full night: only the screen is lit, every control recedes into the dark field, exactly one bright thing per stage."
+        }
+      ]
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code"
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "What this category ships, executed impeccably: a clean dark game UI with glassy panels, a modern grotesk, and a straightforward join form.",
+    "palette": [
+      "#0f1115",
+      "#f7f7f8",
+      "#6366f1"
+    ],
+    "materials": [
+      "clean grid",
+      "glass panels",
+      "product photography"
+    ],
+    "viewport": "A centered hero with the game name, a join code field, and a start button.",
+    "risk": "Safe to the point of forgettable; nothing a player remembers on the walk back to their team."
+  }
+}
