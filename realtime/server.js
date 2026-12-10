@@ -21,6 +21,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, {
     "Content-Type": "text/plain",
     "Access-Control-Allow-Origin": "*",
+    "Cache-Control": "no-store",
   });
   res.end("Prompt Pictures realtime relay\n");
 });

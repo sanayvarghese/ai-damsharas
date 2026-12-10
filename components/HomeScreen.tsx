@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import { useGame } from "@/lib/store";
 import { EASE } from "@/lib/motion";
+import { pingRealtime } from "@/lib/wsnet";
+import { sleep } from "@/lib/util";
 import { Button } from "./Button";
 import Brand from "./Brand";
 import {
   ClapperIcon,
+  LoaderIcon,
   PencilIcon,
   TrophyIcon,
   TicketIcon,
@@ -31,12 +34,55 @@ const STEPS = [
   { n: 4, Icon: TrophyIcon, t: "Guess it", s: "The other team names the movie." },
 ];
 
+type RelayState = "checking" | "waking" | "ready" | "offline";
+
+const RELAY_LABELS: Record<RelayState, string> = {
+  checking: "Checking server",
+  waking: "Waking server",
+  ready: "Server ready",
+  offline: "Fallback mode",
+};
+
 export default function HomeScreen() {
   const setView = useGame((s) => s.setView);
   const setPrefillCode = useGame((s) => s.setPrefillCode);
   const prefillCode = useGame((s) => s.prefillCode);
   const showToast = useGame((s) => s.showToast);
   const [code, setCode] = useState(prefillCode || "");
+  const [relayState, setRelayState] = useState<RelayState>("checking");
+
+  useEffect(() => {
+    const ac = new AbortController();
+
+    async function checkAndWake() {
+      setRelayState("checking");
+      const alive = await pingRealtime(3000, ac.signal);
+      if (ac.signal.aborted) return;
+      if (alive) {
+        setRelayState("ready");
+        return;
+      }
+
+      setRelayState("waking");
+      const deadline = Date.now() + 60000;
+      while (!ac.signal.aborted && Date.now() < deadline) {
+        const ok = await pingRealtime(15000, ac.signal);
+        if (ac.signal.aborted) return;
+        if (ok) {
+          setRelayState("ready");
+          return;
+        }
+        await sleep(1500);
+      }
+
+      if (!ac.signal.aborted) {
+        setRelayState("offline");
+      }
+    }
+
+    checkAndWake();
+    return () => ac.abort();
+  }, []);
 
   function quickJoin(e: React.FormEvent) {
     e.preventDefault();
@@ -59,6 +105,15 @@ export default function HomeScreen() {
       initial="hidden"
       animate="show"
     >
+      <div className={`relay-pill ${relayState}`} role="status" aria-live="polite">
+        {relayState === "checking" || relayState === "waking" ? (
+          <LoaderIcon size={14} className="relay-spin" />
+        ) : (
+          <span className="relay-dot" aria-hidden="true" />
+        )}
+        <span>{RELAY_LABELS[relayState]}</span>
+      </div>
+
       <motion.header className="hero" variants={item}>
         <Brand />
         <motion.p

@@ -783,6 +783,54 @@ p:last-child {
   text-transform: uppercase;
 }
 
+.home {
+  position: relative;
+}
+
+.relay-pill {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px -8px rgba(36, 27, 58, 0.25);
+}
+
+.relay-pill.waking,
+.relay-pill.checking {
+  color: var(--amber);
+}
+
+.relay-pill.ready {
+  color: var(--good);
+}
+
+.relay-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.relay-spin {
+  animation: relay-spin 0.9s linear infinite;
+}
+
+@keyframes relay-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* ---------- form screens ---------- */
 
 .back {

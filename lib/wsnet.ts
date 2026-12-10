@@ -2,6 +2,53 @@ import type { NetStatus, RoomState, Transport } from "./types";
 
 type Handler = (...args: unknown[]) => void;
 
+function resolveBaseUrl(wsProtocol: boolean): string {
+  const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+  const raw = (process.env.NEXT_PUBLIC_WS_URL || "").trim();
+  const base = (
+    raw
+      ? raw.replace(/^http:\/\//i, "ws://").replace(/^https:\/\//i, "wss://")
+      : `${proto}//${window.location.hostname}:3001`
+  )
+    .replace(/\/+$/, "")
+    .replace(/\/ws$/i, "");
+
+  if (wsProtocol) return base;
+  return base.replace(/^wss:\/\//i, "https://").replace(/^ws:\/\//i, "http://");
+}
+
+export function getRealtimeHttpUrl(): string | null {
+  if (typeof window === "undefined") return null;
+  return `${resolveBaseUrl(false)}/`;
+}
+
+export async function pingRealtime(
+  timeoutMs: number,
+  signal?: AbortSignal,
+): Promise<boolean> {
+  const url = getRealtimeHttpUrl();
+  if (!url) return false;
+
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), timeoutMs);
+  const onParentAbort = () => ac.abort();
+  signal?.addEventListener("abort", onParentAbort, { once: true });
+
+  try {
+    const res = await fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      signal: ac.signal,
+    });
+    return res.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onParentAbort);
+  }
+}
+
 /**
  * WebSocket transport for the built-in relay in `server.js`.
  * Same event surface as the MQTT fallback, so the store does not care which
@@ -52,16 +99,7 @@ export class WsNet implements Transport {
     if (typeof window === "undefined") return;
     this.closeSocket();
 
-    const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const raw = (process.env.NEXT_PUBLIC_WS_URL || "").trim();
-    const base = (
-      raw
-        ? raw.replace(/^http:\/\//i, "ws://").replace(/^https:\/\//i, "wss://")
-        : `${proto}//${window.location.hostname}:3001`
-    )
-      .replace(/\/+$/, "")
-      .replace(/\/ws$/i, "");
-    const url = `${base}/ws`;
+    const url = `${resolveBaseUrl(true)}/ws`;
     this.setStatus(this.attempts ? "reconnecting" : "connecting");
 
     let ws: WebSocket;
