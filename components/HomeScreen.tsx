@@ -29,9 +29,9 @@ const item: Variants = {
 
 const STEPS = [
   { n: 1, Icon: ClapperIcon, t: "Hide a movie", s: "One team picks a secret movie." },
-  { n: 2, Icon: PencilIcon, t: "Write a prompt", s: "One player from the other team describes it." },
+  { n: 2, Icon: PencilIcon, t: "Write a prompt", s: "Describe it without naming it." },
   { n: 3, Icon: ProjectorIcon, t: "AI draws it", s: "The image is generated live." },
-  { n: 4, Icon: TrophyIcon, t: "Guess it", s: "Their teammates name the movie." },
+  { n: 4, Icon: TrophyIcon, t: "Guess it", s: "The other team names the movie." },
 ];
 
 type RelayState = "checking" | "waking" | "ready" | "offline";

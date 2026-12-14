@@ -20,30 +20,21 @@ export default function PromptStage() {
 
   if (!room) return null;
 
-  const isPrompter =
-    me.team === room.guesserTeam &&
-    (!room.prompterId || me.id === room.prompterId);
-  const prompterName =
-    room.teams[room.guesserTeam].members.find((m) => m.id === room.prompterId)
-      ?.name || room.teams[room.guesserTeam].name;
+  const creator = me.team === room.creatorTeam;
 
-  if (!isPrompter) {
+  if (!creator) {
     return (
       <div className="panel stage-panel waiting">
         <div className="wait-icon">
           <PencilIcon width={52} height={52} />
         </div>
         <h2>
-          <span className={room.guesserTeam === 1 ? "t1-text" : "t2-text"}>
-            {prompterName}
+          <span className={room.creatorTeam === 1 ? "t1-text" : "t2-text"}>
+            {room.teams[room.creatorTeam].name}
           </span>{" "}
-          is writing the prompt…
+          is writing a prompt…
         </h2>
-        <p className="muted">
-          {me.team === room.guesserTeam
-            ? "Your teammate is describing the movie for you to guess."
-            : "The AI will draw whatever they describe."}
-        </p>
+        <p className="muted">The AI will draw whatever they describe.</p>
         <div className="dots">
           <span />
           <span />
