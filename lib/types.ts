@@ -73,6 +73,7 @@ export interface RoomState {
   turn: Team;
   creatorTeam: Team;
   guesserTeam: Team;
+  prompterId: string;
   teams: Record<Team, TeamState>;
   scores: Record<Team, number>;
   imageUrl: string;

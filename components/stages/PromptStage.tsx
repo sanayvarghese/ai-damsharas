@@ -2,9 +2,13 @@
 
 import { useState } from "react";
 import { useGame } from "@/lib/store";
-import { mentionsFullTitle, mentionsTitleWord } from "@/lib/util";
+import {
+  analyzePromptCraft,
+  findBlockedMovieWord,
+  MIN_PROMPT_WORDS,
+} from "@/lib/util";
 import { Button } from "../Button";
-import { PencilIcon, SparkIcon } from "../Icons";
+import { CheckIcon, LockIcon, PencilIcon, SparkIcon } from "../Icons";
 
 export default function PromptStage() {
   const room = useGame((s) => s.room);
@@ -16,21 +20,30 @@ export default function PromptStage() {
 
   if (!room) return null;
 
-  const creator = me.team === room.creatorTeam;
+  const isPrompter =
+    me.team === room.guesserTeam &&
+    (!room.prompterId || me.id === room.prompterId);
+  const prompterName =
+    room.teams[room.guesserTeam].members.find((m) => m.id === room.prompterId)
+      ?.name || room.teams[room.guesserTeam].name;
 
-  if (!creator) {
+  if (!isPrompter) {
     return (
       <div className="panel stage-panel waiting">
         <div className="wait-icon">
           <PencilIcon width={52} height={52} />
         </div>
         <h2>
-          <span className={room.creatorTeam === 1 ? "t1-text" : "t2-text"}>
-            {room.teams[room.creatorTeam].name}
+          <span className={room.guesserTeam === 1 ? "t1-text" : "t2-text"}>
+            {prompterName}
           </span>{" "}
-          is writing a prompt…
+          is writing the prompt…
         </h2>
-        <p className="muted">The AI will draw whatever they describe.</p>
+        <p className="muted">
+          {me.team === room.guesserTeam
+            ? "Your teammate is describing the movie for you to guess."
+            : "The AI will draw whatever they describe."}
+        </p>
         <div className="dots">
           <span />
           <span />
@@ -41,11 +54,23 @@ export default function PromptStage() {
   }
 
   const movie = secretMovie || teamData?.movie || "";
-  const full = !!movie && mentionsFullTitle(prompt, movie);
-  const word = !!movie && !full && mentionsTitleWord(prompt, movie);
+  const blocked = movie ? findBlockedMovieWord(prompt, movie) : null;
+  const craft = analyzePromptCraft(prompt);
+  const wordsLeft = Math.max(0, MIN_PROMPT_WORDS - craft.words);
+  const canSubmit = craft.words >= MIN_PROMPT_WORDS && !blocked;
+
+  const rankClass =
+    craft.rank === "Director's Cut"
+      ? "max"
+      : craft.rank === "Detailed"
+        ? "good"
+        : craft.rank === "Basic"
+          ? "ok"
+          : "low";
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!canSubmit) return;
     submitPrompt(prompt);
   }
 
@@ -57,12 +82,45 @@ export default function PromptStage() {
         <strong>{movie}</strong>
       </div>
       <p className="muted">
-        Describe the setting, characters, and key scene. Don&apos;t name the
-        movie.
+        Describe the scene, characters, and mood in at least {MIN_PROMPT_WORDS}{" "}
+        words without naming the movie.
       </p>
       <form data-form="prompt" onSubmit={submit}>
+        <div className="prompt-hud">
+          <div className="prompt-hud-top">
+            <span className={`prompt-rank ${rankClass}`}>{craft.rank}</span>
+            <span className="prompt-words">
+              {craft.words} / {MIN_PROMPT_WORDS} min words
+            </span>
+          </div>
+          <div className="prompt-meter" aria-hidden="true">
+            <div
+              className={`prompt-meter-fill ${rankClass}`}
+              style={{ width: `${craft.score}%` }}
+            />
+          </div>
+          <div className="craft-pills">
+            <span className={`craft-pill${craft.words >= MIN_PROMPT_WORDS ? " on" : ""}`}>
+              <CheckIcon width={12} height={12} />
+              {MIN_PROMPT_WORDS}+ words
+            </span>
+            <span className={`craft-pill${craft.hasRichWords ? " on" : ""}`}>
+              <CheckIcon width={12} height={12} />
+              Rich detail
+            </span>
+            <span className={`craft-pill${craft.hasFraming ? " on" : ""}`}>
+              <CheckIcon width={12} height={12} />
+              Action / Framing
+            </span>
+            <span className={`craft-pill${craft.hasLayers ? " on" : ""}`}>
+              <CheckIcon width={12} height={12} />
+              Layered
+            </span>
+          </div>
+        </div>
+
         <textarea
-          className="textarea"
+          className={`textarea${blocked ? " invalid" : ""}`}
           name="prompt"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value.slice(0, 500))}
@@ -73,16 +131,20 @@ export default function PromptStage() {
         />
         <div className="prompt-meta">
           <span>{prompt.length} / 500</span>
-          {full && (
-            <span className="warn-text">That&apos;s the movie name — remove it.</span>
-          )}
-          {word && (
-            <span className="warn-text">
-              That word gives it away. Try describing the scene instead.
+          {blocked ? (
+            <span className="warn-text inline-warn">
+              <LockIcon width={13} height={13} />
+              Remove &ldquo;{blocked}&rdquo; — don&apos;t name the movie.
             </span>
+          ) : wordsLeft > 0 ? (
+            <span>
+              Add {wordsLeft} more {wordsLeft === 1 ? "word" : "words"} to unlock
+            </span>
+          ) : (
+            <span className="ready-text">Ready to generate</span>
           )}
         </div>
-        <Button type="submit">
+        <Button type="submit" disabled={!canSubmit}>
           <SparkIcon width={16} height={16} />
           Generate the image
         </Button>

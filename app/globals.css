@@ -1389,13 +1389,123 @@ p:last-child {
   justify-content: center;
 }
 
+.prompt-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  border: 2px solid var(--line);
+}
+
+.prompt-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prompt-rank {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--ink-2);
+}
+
+.prompt-rank.ok {
+  background: rgba(245, 168, 60, 0.2);
+  color: var(--amber);
+}
+
+.prompt-rank.good,
+.prompt-rank.max {
+  background: rgba(45, 164, 78, 0.18);
+  color: var(--good);
+}
+
+.prompt-words {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.prompt-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.prompt-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink-3);
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.prompt-meter-fill.ok {
+  background: var(--amber);
+}
+
+.prompt-meter-fill.good,
+.prompt-meter-fill.max {
+  background: var(--good);
+}
+
+.craft-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.craft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  color: var(--ink-3);
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.craft-pill.on {
+  color: var(--good);
+  border-color: var(--good);
+  background: rgba(45, 164, 78, 0.1);
+}
+
+.textarea.invalid {
+  border-color: #e0492f;
+}
+
 .prompt-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
   font-size: 0.8rem;
   color: var(--ink-3);
   margin: 8px 0 14px;
+}
+
+.inline-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ready-text {
+  color: var(--good);
+  font-weight: 700;
 }
 
 .guess-panel {

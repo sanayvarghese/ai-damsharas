@@ -9,7 +9,9 @@ import { generateImage } from "./image";
 import { sound } from "./sound";
 import {
   copyText,
-  mentionsFullTitle,
+  countWords,
+  findBlockedMovieWord,
+  MIN_PROMPT_WORDS,
   randomCode,
   readRoomFromUrl,
   uuid,
@@ -338,16 +340,20 @@ function handleAction(a: Action, get: Get, set: Set) {
       }
       set({ secretMovie: res.movie || "" });
       saveSecret(get());
-      s.net?.publishTeam(room.creatorTeam, {
+      const payload = {
         movie: res.movie,
+        prompterId: room.prompterId,
         round: room.round,
         turn: room.turn,
-      });
+      };
+      s.net?.publishTeam(room.creatorTeam, payload);
+      s.net?.publishTeam(room.guesserTeam, payload);
       publish(get, set);
       break;
     }
     case "prompt": {
-      if (!G.isMember(room, pid, room.creatorTeam)) return;
+      if (!G.isMember(room, pid, room.guesserTeam)) return;
+      if (room.prompterId && pid !== room.prompterId) return;
       const movie = s.secretMovie || a.movie || "";
       const res = G.setPrompt(room, a.prompt, movie, a.seed);
       if (!res.ok) {
@@ -363,7 +369,8 @@ function handleAction(a: Action, get: Get, set: Set) {
       break;
     }
     case "imageReady": {
-      if (!G.isMember(room, pid, room.creatorTeam)) return;
+      if (!G.isMember(room, pid, room.guesserTeam)) return;
+      if (room.prompterId && pid !== room.prompterId) return;
       const res = G.imageReady(room, a.url);
       if (res.ok) publish(get, set);
       break;
@@ -376,6 +383,12 @@ function handleAction(a: Action, get: Get, set: Set) {
     }
     case "guess": {
       if (!G.isMember(room, pid, room.guesserTeam)) return;
+      if (
+        room.teams[room.guesserTeam].members.length > 1 &&
+        pid === room.prompterId
+      ) {
+        return;
+      }
       const member = G.memberOf(room, pid);
       const res = G.submitGuess(
         room,
@@ -544,7 +557,12 @@ export const useGame = create<GameStore>((set, get) => ({
       net.on("team", (team, data) => {
         const cur = get();
         if (cur.me.team !== team) return;
-        const td = data as { movie?: string };
+        const td = data as { movie?: string; prompterId?: string };
+        const canSee =
+          cur.me.team === cur.room?.creatorTeam ||
+          cur.me.id === cur.room?.prompterId ||
+          (!!td?.prompterId && td.prompterId === cur.me.id);
+        if (!canSee) return;
         set({
           teamData: td,
           ...(td?.movie ? { secretMovie: td.movie } : {}),
@@ -750,13 +768,16 @@ export const useGame = create<GameStore>((set, get) => ({
     const s = get();
     const room = s.room;
     if (!room || room.phase !== "prompt") return;
+    if (s.me.team !== room.guesserTeam) return;
+    if (room.prompterId && s.me.id !== room.prompterId) return;
     const movie = s.secretMovie || s.teamData?.movie || "";
-    if (prompt.trim().length < 8) {
-      get().showToast("Write a little more.");
+    if (countWords(prompt) < MIN_PROMPT_WORDS) {
+      get().showToast(`Write at least ${MIN_PROMPT_WORDS} words.`);
       return;
     }
-    if (movie && mentionsFullTitle(prompt, movie)) {
-      get().showToast("Remove the movie name from the prompt.");
+    const blocked = findBlockedMovieWord(prompt, movie);
+    if (blocked) {
+      get().showToast(`Remove "${blocked}" from the prompt.`);
       return;
     }
     const seed = Math.floor(Math.random() * 1e9);

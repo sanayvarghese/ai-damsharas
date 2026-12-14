@@ -114,6 +114,138 @@ export function mentionsTitleWord(prompt: string, movie: string): boolean {
   return titleWords(movie).some((w) => p.includes(` ${w} `));
 }
 
+export const MIN_PROMPT_WORDS = 8;
+
+export function countWords(s: string): number {
+  return String(s || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+export function findBlockedMovieWord(
+  prompt: string,
+  movie: string,
+): string | null {
+  if (!movie) return null;
+  if (mentionsFullTitle(prompt, movie)) return movie;
+
+  const squashedMovie = norm(movie).replace(/\s+/g, "");
+  const squashedPrompt = norm(prompt).replace(/\s+/g, "");
+  if (squashedMovie.length >= 4 && squashedPrompt.includes(squashedMovie)) {
+    return movie;
+  }
+
+  const p = ` ${norm(prompt)} `;
+  const hit = titleWords(movie).find((w) => p.includes(` ${w} `));
+  return hit ?? null;
+}
+
+export interface PromptCraft {
+  words: number;
+  hasRichWords: boolean;
+  hasFraming: boolean;
+  hasLayers: boolean;
+  rank: "Too short" | "Basic" | "Detailed" | "Director's Cut";
+  score: number;
+}
+
+const PROMPT_STOP = new Set([
+  ...STOP,
+  "is",
+  "are",
+  "was",
+  "were",
+  "be",
+  "been",
+  "being",
+  "have",
+  "has",
+  "had",
+  "do",
+  "does",
+  "did",
+  "it",
+  "its",
+  "this",
+  "that",
+  "these",
+  "those",
+  "with",
+  "from",
+  "by",
+  "at",
+  "as",
+  "or",
+  "but",
+  "not",
+  "very",
+  "just",
+  "some",
+  "one",
+  "two",
+  "there",
+  "here",
+  "thing",
+  "stuff",
+  "something",
+  "someone",
+  "good",
+  "nice",
+]);
+
+const FRAMING_RE =
+  /\b([a-z]{3,}ing|through|across|toward|towards|into|onto|between|beside|beneath|above|below|behind|inside|outside|around|against|amid|under|over)\b/i;
+
+const MODIFIER_RE =
+  /\b([a-z]+-[a-z]+|[a-z]{4,}(?:ous|ful|less|ive|ic|ish|ly|ed))\b/gi;
+
+export function analyzePromptCraft(prompt: string): PromptCraft {
+  const words = countWords(prompt);
+  const contentWords = new Set(
+    norm(prompt)
+      .split(" ")
+      .filter((w) => w.length >= 3 && !PROMPT_STOP.has(w)),
+  );
+
+  const hasRichWords = contentWords.size >= 6;
+  const hasFraming = FRAMING_RE.test(prompt);
+  const clauses = prompt
+    .split(/[,;]+/)
+    .map((c) => c.trim())
+    .filter(Boolean).length;
+  const modifierCount = (prompt.match(MODIFIER_RE) || []).length;
+  const hasLayers = clauses >= 2 || modifierCount >= 2;
+
+  const hits =
+    (words >= MIN_PROMPT_WORDS ? 1 : 0) +
+    (hasRichWords ? 1 : 0) +
+    (hasFraming ? 1 : 0) +
+    (hasLayers ? 1 : 0);
+
+  let rank: PromptCraft["rank"] = "Basic";
+  if (words < MIN_PROMPT_WORDS) rank = "Too short";
+  else if (words >= 18 && hits === 4 && contentWords.size >= 10) {
+    rank = "Director's Cut";
+  } else if (words >= 12 && hits >= 3) {
+    rank = "Detailed";
+  }
+
+  const wordScore = (Math.min(words, 20) / 20) * 40;
+  const richnessScore = (Math.min(contentWords.size, 12) / 12) * 30;
+  const structureScore =
+    ((hasFraming ? 1 : 0) + (hasLayers ? 1 : 0)) * 15;
+
+  return {
+    words,
+    hasRichWords,
+    hasFraming,
+    hasLayers,
+    rank,
+    score: Math.min(100, Math.round(wordScore + richnessScore + structureScore)),
+  };
+}
+
 export function fmtTime(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
   const m = Math.floor(total / 60);

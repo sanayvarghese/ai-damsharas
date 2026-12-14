@@ -41,11 +41,16 @@ export default function GuessStage() {
   const timerText = room.timerEnd
     ? fmtTime(left)
     : fmtTime(room.settings.guessSeconds * 1000);
-  const guesser = me.team === room.guesserTeam;
+  const isGuesserTeam = me.team === room.guesserTeam;
+  const isPrompter =
+    isGuesserTeam &&
+    room.teams[room.guesserTeam].members.length > 1 &&
+    me.id === room.prompterId;
+  const canGuess = isGuesserTeam && !isPrompter;
   const guesses = room.guesses || [];
   const triesLeft = Math.max(0, MAX_GUESSES - guesses.length);
 
-  if (guesser) {
+  if (canGuess) {
     function submit(e: React.FormEvent) {
       e.preventDefault();
       const text = guess.trim();
@@ -101,20 +106,25 @@ export default function GuessStage() {
     );
   }
 
-  const showPrompt = me.team === room.creatorTeam;
+  const showPrompt = isPrompter || me.team === room.creatorTeam;
 
   return (
     <div className="stage-grid">
       <FilmFrame src={room.imageUrl} />
       <div className="panel guess-panel">
-        <h2>Waiting for their guess…</h2>
+        <h2>
+          {isPrompter
+            ? "Your team is guessing!"
+            : "Waiting for their guess…"}
+        </h2>
         <p className="muted">
-          {triesLeft} {triesLeft === 1 ? "try" : "tries"} left for them.
+          {triesLeft} {triesLeft === 1 ? "try" : "tries"} left for{" "}
+          {isPrompter ? "your team" : "them"}.
         </p>
         <GuessHistory guesses={guesses} />
         {showPrompt && secretPrompt && (
           <div className="prompt-recap">
-            <span className="micro">Your prompt</span>
+            <span className="micro">{isPrompter ? "Your prompt" : "Their prompt"}</span>
             <p>{secretPrompt}</p>
           </div>
         )}

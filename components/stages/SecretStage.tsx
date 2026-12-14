@@ -57,8 +57,9 @@ export default function SecretStage() {
     >
       <h2>Pick a secret movie</h2>
       <p className="muted">
-        Only <b>{room.teams[room.creatorTeam].name}</b> sees this. The other
-        team will guess from the image.
+        Only <b>{room.teams[room.creatorTeam].name}</b> and{" "}
+        <b>{room.teams[room.guesserTeam].name}</b>&apos;s prompt writer see
+        this.
       </p>
       <form data-form="movie" onSubmit={submit}>
         <input

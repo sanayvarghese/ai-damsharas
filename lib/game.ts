@@ -1,5 +1,11 @@
 import type { Member, RoomState, Settings, Team } from "./types";
-import { clamp, isCorrect, mentionsFullTitle } from "./util";
+import {
+  clamp,
+  countWords,
+  findBlockedMovieWord,
+  isCorrect,
+  MIN_PROMPT_WORDS,
+} from "./util";
 
 export const MAX_TEAM = 5;
 export const MAX_GUESSES = 3;
@@ -14,6 +20,7 @@ export function newState(code: string, hostId: string): RoomState {
     turn: 1,
     creatorTeam: 1,
     guesserTeam: 2,
+    prompterId: "",
     teams: {
       1: { name: "Team Popcorn", members: [] },
       2: { name: "Team Reel", members: [] },
@@ -93,6 +100,12 @@ export function moveMember(
   return { ok: true };
 }
 
+function pickPrompter(s: RoomState): string {
+  const members = s.teams[s.guesserTeam].members;
+  if (!members.length) return "";
+  return members[(s.round - 1) % members.length].id;
+}
+
 export function start(s: RoomState): { ok: boolean; error?: string } {
   if (s.phase !== "lobby") return { ok: false, error: "The game already started." };
   // Minimum-player requirement is intentionally off: the host can start with
@@ -102,6 +115,7 @@ export function start(s: RoomState): { ok: boolean; error?: string } {
   s.turn = 1;
   s.creatorTeam = 1;
   s.guesserTeam = 2;
+  s.prompterId = pickPrompter(s);
   s.scores = { 1: 0, 2: 0 };
   s.imageUrl = "";
   s.imageSeed = 0;
@@ -119,6 +133,12 @@ export function setMovie(
   if (s.phase !== "secret") return { ok: false, error: "Not the movie phase." };
   const clean = String(movie || "").trim().slice(0, 60);
   if (!clean) return { ok: false, error: "Type a movie name." };
+  if (
+    !s.prompterId ||
+    !s.teams[s.guesserTeam].members.some((m) => m.id === s.prompterId)
+  ) {
+    s.prompterId = pickPrompter(s);
+  }
   s.phase = "prompt";
   return { ok: true, movie: clean };
 }
@@ -131,9 +151,12 @@ export function setPrompt(
 ): { ok: boolean; error?: string; prompt?: string } {
   if (s.phase !== "prompt") return { ok: false, error: "Not the prompt phase." };
   const clean = String(prompt || "").trim().slice(0, 500);
-  if (clean.length < 8) return { ok: false, error: "Write a little more." };
-  if (mentionsFullTitle(clean, movie)) {
-    return { ok: false, error: "Remove the movie name from the prompt." };
+  if (countWords(clean) < MIN_PROMPT_WORDS) {
+    return { ok: false, error: `Write at least ${MIN_PROMPT_WORDS} words.` };
+  }
+  const blocked = findBlockedMovieWord(clean, movie);
+  if (blocked) {
+    return { ok: false, error: `Remove "${blocked}" from the prompt.` };
   }
   s.phase = "generating";
   s.imageUrl = "";
@@ -249,6 +272,7 @@ export function nextTurn(s: RoomState): { ok: boolean; over?: boolean } {
   }
   s.creatorTeam = s.turn;
   s.guesserTeam = s.turn === 1 ? 2 : 1;
+  s.prompterId = pickPrompter(s);
   s.imageUrl = "";
   s.imageSeed = 0;
   s.timerEnd = 0;
@@ -271,6 +295,7 @@ export function reset(s: RoomState): { ok: boolean } {
   s.turn = 1;
   s.creatorTeam = 1;
   s.guesserTeam = 2;
+  s.prompterId = "";
   s.scores = { 1: 0, 2: 0 };
   s.imageUrl = "";
   s.imageSeed = 0;
@@ -288,6 +313,7 @@ export function playAgain(s: RoomState): { ok: boolean; error?: string } {
   s.turn = 1;
   s.creatorTeam = 1;
   s.guesserTeam = 2;
+  s.prompterId = pickPrompter(s);
   s.scores = { 1: 0, 2: 0 };
   s.imageUrl = "";
   s.imageSeed = 0;
